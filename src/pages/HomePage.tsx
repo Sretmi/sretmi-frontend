@@ -1,0 +1,167 @@
+import { Link } from 'react-router'
+import { ContactSection } from '../components/ContactSection'
+import { ProjectCardItem } from '../components/ProjectCardItem'
+import { useDocumentMeta, usePreferences } from '../context/preferences'
+import { trackEvent, type SiteResponse } from '../lib/api'
+import { getCopy } from '../lib/i18n'
+
+interface HomePageProps {
+  data: SiteResponse | null
+  loading: boolean
+}
+
+export function HomePage({ data, loading }: HomePageProps) {
+  const { locale } = usePreferences()
+  const t = getCopy(locale)
+  const site = data?.site ?? null
+  const featured = data?.featured_projects ?? []
+
+  useDocumentMeta(
+    site?.seo_title || 'SRETMI — Software Engineer',
+    site?.seo_description || 'Software engineering portfolio and cloud architecture.',
+  )
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="hero-backdrop border-b border-line py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-subtle px-3.5 py-1 text-xs font-semibold text-brand-text shadow-2xs dark:border-line dark:bg-surface-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+              <span>{t.hero.badge}</span>
+            </p>
+
+            <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+              {site?.full_name || 'Güven AKINCI (Sretmi)'}
+            </h1>
+
+            <p className="mt-3 text-lg font-medium text-brand-text sm:text-xl">
+              {site?.headline || 'Software Engineer'}
+            </p>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+              {site?.hero_subtitle ||
+                (loading
+                  ? t.common.loading
+                  : 'Building reliable, minimalist web systems and cloud infrastructure.')}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {site?.cv_url ? (
+                <a
+                  href={site.cv_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('cv_download', '/', locale)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                >
+                  <span>{t.hero.downloadCv}</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              ) : (
+                <Link
+                  to="/experience"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                >
+                  <span>{t.hero.downloadCv}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              )}
+
+              <Link
+                to="/projects"
+                className="card-surface inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand/50"
+              >
+                {t.hero.viewProjects}
+              </Link>
+
+              <Link
+                to="/#contact"
+                className="inline-flex items-center rounded-lg px-4 py-2.5 text-sm font-semibold text-ink-muted transition-colors hover:text-ink"
+              >
+                {t.hero.contactMe}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About & Core Stack Section */}
+      <section id="about" className="scroll-mt-20 border-b border-line bg-surface-muted py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+                {t.about.eyebrow}
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {t.about.title}
+              </h2>
+              <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-ink-muted">
+                {site?.about_bio || ''}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="card-surface rounded-xl p-6 sm:p-7">
+                <h3 className="text-xs font-semibold tracking-[0.15em] text-brand-text uppercase">
+                  {t.about.skillsLabel}
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {(site?.skills ?? []).map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink dark:bg-surface-muted"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects Section */}
+      <section className="bg-surface py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+                {t.featured.eyebrow}
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {t.featured.title}
+              </h2>
+            </div>
+
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline"
+            >
+              <span>{t.featured.viewAll}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+
+          {featured.length > 0 ? (
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {featured.map((project) => (
+                <ProjectCardItem key={project.slug} project={project} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-10 rounded-xl border border-dashed border-line bg-surface-muted p-8 text-sm text-ink-muted">
+              {t.featured.empty}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <ContactSection site={site} />
+    </div>
+  )
+}

@@ -1,16 +1,35 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SRETMI — Software Engineer</title>
     <meta
       name="description"
-      content="SRETMI — Kişisel yazılım mühendisliği portföyü. Çok yakında yayında."
+      content="Güven AKINCI (Sretmi) — Software engineering portfolio, architecture, experience, and selected projects."
     />
-    <title>SRETMI — Yakında</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SRETMI" />
+    <meta property="og:title" content="SRETMI — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software engineering portfolio, cloud architecture, experience, and selected projects."
+    />
+    <meta property="og:url" content="https://sretmi.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('sretmi-theme')
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
-  <body class="bg-surface text-ink antialiased">
+  <body class="bg-surface text-ink antialiased selection:bg-brand selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

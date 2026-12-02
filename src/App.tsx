@@ -1,22 +1,66 @@
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { Layout } from './components/Layout'
+import { PreferencesProvider } from './context/PreferencesContext'
+import { usePreferences } from './context/preferences'
+import { fetchSite, type Locale, type SiteResponse } from './lib/api'
+import { ExperiencePage } from './pages/ExperiencePage'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
+import { ProjectsPage } from './pages/ProjectsPage'
+
+function PortfolioRoutes() {
+  const { locale } = usePreferences()
+  const [siteState, setSiteState] = useState<{
+    locale: Locale
+    data: SiteResponse | null
+  } | null>(null)
+
+  useEffect(() => {
+    let active = true
+
+    fetchSite(locale)
+      .then((res) => {
+        if (active) {
+          setSiteState({ locale, data: res })
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setSiteState({ locale, data: null })
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [locale])
+
+  const loading = !siteState || siteState.locale !== locale
+  const data = siteState?.data ?? null
+
+  return (
+    <Routes>
+      <Route element={<Layout site={data?.site ?? null} />}>
+        <Route index element={<HomePage data={data} loading={loading} />} />
+        <Route path="about" element={<Navigate to="/#about" replace />} />
+        <Route path="contact" element={<Navigate to="/#contact" replace />} />
+        <Route path="experience" element={<ExperiencePage data={data} loading={loading} />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
+
 export default function App() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-6 py-16 text-ink">
-      <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-8 text-center shadow-xs sm:p-12">
-        <p className="text-xs font-semibold tracking-[0.2em] text-ink-muted uppercase">
-          sretmi.com
-        </p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Yakında Yayında
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-ink-muted">
-          Yeni portföy sitem hazırlanıyor. Çok yakında projelerim, deneyimlerim
-          ve iletişim bilgileriyle burada olacağım.
-        </p>
-        <div className="mx-auto my-6 h-px w-16 bg-line" aria-hidden="true" />
-        <p className="text-sm text-ink-muted">
-          Coming soon — personal portfolio is currently under construction.
-        </p>
-      </div>
-    </main>
+    <PreferencesProvider>
+      <BrowserRouter>
+        <PortfolioRoutes />
+      </BrowserRouter>
+    </PreferencesProvider>
   )
 }
