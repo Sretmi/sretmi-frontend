@@ -39,10 +39,10 @@ export function ExperiencePage({ data, loading }: ExperiencePageProps) {
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+          <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
             {t.experience.eyebrow}
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-ink sm:text-4xl">
             {t.experience.title}
           </h1>
           <p className="mt-2 text-sm text-ink-muted">{t.experience.subtitle}</p>
@@ -102,7 +102,7 @@ export function ExperiencePage({ data, loading }: ExperiencePageProps) {
             <section aria-labelledby="work-heading">
               <h2
                 id="work-heading"
-                className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase"
+                className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase"
               >
                 {t.experience.workTitle}
               </h2>
@@ -114,8 +114,8 @@ export function ExperiencePage({ data, loading }: ExperiencePageProps) {
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-semibold text-ink">{item.role}</h3>
-                      <span className="text-xs font-medium text-ink-muted">
+                      <h3 className="text-base font-medium tracking-[-0.015em] text-ink">{item.role}</h3>
+                      <span className="font-mono text-xs font-medium text-ink-muted">
                         {formatMonthYear(item.start_date, locale, '')} &ndash;{' '}
                         {formatMonthYear(item.end_date, locale, t.experience.present)}
                       </span>
@@ -137,7 +137,7 @@ export function ExperiencePage({ data, loading }: ExperiencePageProps) {
             <section aria-labelledby="edu-heading">
               <h2
                 id="edu-heading"
-                className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase"
+                className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase"
               >
                 {t.experience.educationTitle}
               </h2>
@@ -149,8 +149,8 @@ export function ExperiencePage({ data, loading }: ExperiencePageProps) {
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-semibold text-ink">{item.role}</h3>
-                      <span className="text-xs font-medium text-ink-muted">
+                      <h3 className="text-base font-medium tracking-[-0.015em] text-ink">{item.role}</h3>
+                      <span className="font-mono text-xs font-medium text-ink-muted">
                         {formatMonthYear(item.start_date, locale, '')} &ndash;{' '}
                         {formatMonthYear(item.end_date, locale, t.experience.present)}
                       </span>

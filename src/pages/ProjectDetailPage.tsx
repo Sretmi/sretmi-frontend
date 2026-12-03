@@ -53,7 +53,7 @@ export function ProjectDetailPage() {
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <Link
         to="/projects"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text hover:underline"
+        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-brand-text hover:underline"
       >
         <span aria-hidden="true">&larr;</span>
         <span>{t.projects.backToProjects}</span>
@@ -68,7 +68,7 @@ export function ProjectDetailPage() {
       ) : (
         <article className="mt-6">
           <header className="border-b border-line pb-8">
-            <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h1 className="text-3xl font-medium tracking-[-0.025em] text-ink sm:text-4xl">
               {project.title}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-muted">{project.summary}</p>
@@ -100,14 +100,14 @@ export function ProjectDetailPage() {
 
             {project.tech_stack.length > 0 && (
               <div className="mt-6">
-                <p className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+                <p className="font-mono text-xs font-medium tracking-[0.12em] text-ink-muted uppercase">
                   {t.projects.techStack}
                 </p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {project.tech_stack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md border border-line bg-surface-muted px-2.5 py-1 text-xs font-medium text-ink"
+                      className="rounded-md border border-line bg-surface-muted px-2.5 py-1 font-mono text-xs font-medium text-ink"
                     >
                       {tech}
                     </li>

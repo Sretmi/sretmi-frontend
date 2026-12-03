@@ -28,7 +28,7 @@ export function ProjectCardItem({ project }: ProjectCardItemProps) {
         )}
 
         <div className="p-6">
-          <h3 className="text-lg font-semibold tracking-tight text-ink group-hover:text-brand-text">
+          <h3 className="text-lg font-medium tracking-[-0.015em] text-ink group-hover:text-brand-text">
             <Link to={`/projects/${project.slug}`} className="focus:outline-none">
               {project.title}
             </Link>
@@ -43,7 +43,7 @@ export function ProjectCardItem({ project }: ProjectCardItemProps) {
               {project.tech_stack.slice(0, 6).map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-md border border-line bg-surface-muted px-2 py-0.5 text-xs font-medium text-ink-muted"
+                  className="rounded-md border border-line bg-surface-muted px-2 py-0.5 font-mono text-xs font-medium text-ink-muted"
                 >
                   {tech}
                 </li>
@@ -53,7 +53,7 @@ export function ProjectCardItem({ project }: ProjectCardItemProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-line px-6 py-3.5 text-xs font-semibold">
+      <div className="flex items-center justify-between border-t border-line px-6 py-3.5 font-mono text-xs font-medium">
         <Link
           to={`/projects/${project.slug}`}
           className="inline-flex items-center gap-1.5 text-brand-text transition-colors hover:underline"

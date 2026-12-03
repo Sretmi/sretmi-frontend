@@ -10,8 +10,8 @@ export function NotFoundPage() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6">
-      <p className="text-sm font-bold tracking-[0.2em] text-brand-text">{t.notFound.code}</p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <p className="font-mono text-sm font-medium tracking-[0.2em] text-brand-text">{t.notFound.code}</p>
+      <h1 className="mt-3 text-3xl font-medium tracking-[-0.025em] text-ink sm:text-4xl">
         {t.notFound.title}
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">{t.notFound.description}</p>

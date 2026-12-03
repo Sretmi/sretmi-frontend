@@ -28,7 +28,7 @@ export function SimpleMarkdown({ content }: SimpleMarkdownProps) {
 
         if (block.startsWith('### ')) {
           return (
-            <h3 key={index} className="pt-2 text-lg font-semibold text-ink">
+            <h3 key={index} className="pt-2 text-lg font-medium tracking-[-0.015em] text-ink">
               {block.slice(4)}
             </h3>
           )
@@ -36,7 +36,7 @@ export function SimpleMarkdown({ content }: SimpleMarkdownProps) {
 
         if (block.startsWith('## ')) {
           return (
-            <h2 key={index} className="pt-4 text-xl font-bold tracking-tight text-ink">
+            <h2 key={index} className="pt-4 text-xl font-medium tracking-[-0.025em] text-ink">
               {block.slice(3)}
             </h2>
           )
@@ -44,7 +44,7 @@ export function SimpleMarkdown({ content }: SimpleMarkdownProps) {
 
         if (block.startsWith('# ')) {
           return (
-            <h2 key={index} className="pt-4 text-2xl font-bold tracking-tight text-ink">
+            <h2 key={index} className="pt-4 text-2xl font-medium tracking-[-0.025em] text-ink">
               {block.slice(2)}
             </h2>
           )

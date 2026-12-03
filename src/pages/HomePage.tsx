@@ -27,16 +27,16 @@ export function HomePage({ data, loading }: HomePageProps) {
       <section className="hero-backdrop border-b border-line py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-subtle px-3.5 py-1 text-xs font-semibold text-brand-text shadow-2xs dark:border-line dark:bg-surface-muted">
+            <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-subtle px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-brand-text shadow-2xs dark:border-line dark:bg-surface-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
               <span>{t.hero.badge}</span>
             </p>
 
-            <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-6 text-4xl leading-[1.08] font-medium tracking-[-0.025em] text-ink sm:text-5xl lg:text-[3.5rem]">
               {site?.full_name || 'Güven AKINCI (Sretmi)'}
             </h1>
 
-            <p className="mt-3 text-lg font-medium text-brand-text sm:text-xl">
+            <p className="mt-3 text-lg font-medium tracking-[-0.015em] text-brand-text sm:text-xl">
               {site?.headline || 'Software Engineer'}
             </p>
 
@@ -92,10 +92,10 @@ export function HomePage({ data, loading }: HomePageProps) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
                 {t.about.eyebrow}
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
                 {t.about.title}
               </h2>
               <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-ink-muted">
@@ -105,14 +105,14 @@ export function HomePage({ data, loading }: HomePageProps) {
 
             <div className="lg:col-span-5">
               <div className="card-surface rounded-xl p-6 sm:p-7">
-                <h3 className="text-xs font-semibold tracking-[0.15em] text-brand-text uppercase">
+                <h3 className="font-mono text-xs font-medium tracking-[0.12em] text-brand-text uppercase">
                   {t.about.skillsLabel}
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {(site?.skills ?? []).map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink dark:bg-surface-muted"
+                      className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink dark:bg-surface-muted"
                     >
                       {skill}
                     </li>
@@ -129,10 +129,10 @@ export function HomePage({ data, loading }: HomePageProps) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
                 {t.featured.eyebrow}
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
                 {t.featured.title}
               </h2>
             </div>

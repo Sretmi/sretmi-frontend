@@ -56,7 +56,7 @@ export function Layout({ site }: LayoutProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-base font-extrabold tracking-tight text-ink"
+            className="inline-flex items-center gap-2 text-base font-semibold tracking-[-0.02em] text-ink"
           >
             <BrandMark className="h-7 w-7 text-brand" />
             <span>SRETMI</span>
@@ -80,7 +80,7 @@ export function Layout({ site }: LayoutProps) {
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex rounded-lg border border-line bg-surface-muted p-0.5 text-xs font-semibold"
+              className="inline-flex rounded-lg border border-line bg-surface-muted p-0.5 font-mono text-xs font-medium"
             >
               <button
                 type="button"

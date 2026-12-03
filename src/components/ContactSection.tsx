@@ -121,10 +121,10 @@ export function ContactSection({ site }: ContactSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
               {t.contact.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
               {t.contact.title}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">
@@ -134,7 +134,7 @@ export function ContactSection({ site }: ContactSectionProps) {
             <dl className="mt-8 space-y-4 border-t border-line pt-6 text-sm">
               {site?.email && (
                 <div>
-                  <dt className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+                  <dt className="font-mono text-xs font-medium tracking-[0.12em] text-ink-muted uppercase">
                     {t.contact.directEmail}
                   </dt>
                   <dd className="mt-1 font-medium text-ink">
@@ -146,7 +146,7 @@ export function ContactSection({ site }: ContactSectionProps) {
               )}
               {site?.location && (
                 <div>
-                  <dt className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+                  <dt className="font-mono text-xs font-medium tracking-[0.12em] text-ink-muted uppercase">
                     {t.contact.location}
                   </dt>
                   <dd className="mt-1 font-medium text-ink">{site.location}</dd>

@@ -41,10 +41,10 @@ export function ProjectsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="border-b border-line pb-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-text uppercase">
+        <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
           {t.projects.eyebrow}
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-ink sm:text-4xl">
           {t.projects.title}
         </h1>
         <p className="mt-2 text-sm text-ink-muted">{t.projects.subtitle}</p>
