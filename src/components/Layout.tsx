@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router'
 import { usePreferences } from '../context/preferences'
 import { trackEvent, type SiteInfo } from '../lib/api'
 import { getCopy } from '../lib/i18n'
+import { BrandMark } from './BrandMark'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -55,9 +56,9 @@ export function Layout({ site }: LayoutProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-ink"
+            className="inline-flex items-center gap-2 text-base font-extrabold tracking-tight text-ink"
           >
-            <span className="inline-block h-2.5 w-2.5 rounded-xs bg-brand" aria-hidden="true" />
+            <BrandMark className="h-7 w-7 text-brand" />
             <span>SRETMI</span>
           </Link>
 
