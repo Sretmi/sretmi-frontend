@@ -133,23 +133,46 @@ export function HomePage({ data, loading }: HomePageProps) {
                 <h3 className="font-mono text-xs font-medium tracking-[0.12em] text-brand-text uppercase">
                   {t.about.skillsLabel}
                 </h3>
-                <ul className="mt-4 divide-y divide-line/70 text-sm leading-relaxed">
-                  {(site?.skills ?? []).map((skill) => {
-                    const { label, value } = parseSkillEntry(skill, locale)
+                {(() => {
+                  const parsedSkills = (site?.skills ?? []).map((skill) => ({
+                    raw: skill,
+                    ...parseSkillEntry(skill, locale),
+                  }))
+                  const hasCategories = parsedSkills.some((item) => item.label !== null)
+
+                  if (!hasCategories) {
                     return (
-                      <li key={skill} className="py-2 first:pt-0 last:pb-0">
-                        {label ? (
-                          <>
-                            <span className="font-medium text-ink">{label}:</span>{' '}
-                            <span className="text-ink-muted">{value}</span>
-                          </>
-                        ) : (
-                          <span className="text-ink-muted">{value}</span>
-                        )}
-                      </li>
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {parsedSkills.map(({ raw, value }) => (
+                          <li
+                            key={raw}
+                            className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink dark:bg-surface-muted"
+                          >
+                            {value}
+                          </li>
+                        ))}
+                      </ul>
                     )
-                  })}
-                </ul>
+                  }
+
+                  return (
+                    <div className="mt-4 grid gap-2.5">
+                      {parsedSkills.map(({ raw, label, value }) => (
+                        <div
+                          key={raw}
+                          className="rounded-lg border border-line bg-surface px-3.5 py-2.5 dark:bg-surface-muted/60"
+                        >
+                          {label ? (
+                            <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-brand-text uppercase">
+                              {label}
+                            </p>
+                          ) : null}
+                          <p className="mt-1 text-sm leading-relaxed text-ink">{value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )
+                })()}
               </div>
             </div>
           </div>
