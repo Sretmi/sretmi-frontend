@@ -10,6 +10,31 @@ interface HomePageProps {
   loading: boolean
 }
 
+const SKILL_CATEGORY_LABELS_TR: Record<string, string> = {
+  backend: 'Backend',
+  databases: 'Veritabanı',
+  database: 'Veritabanı',
+  languages: 'Diller',
+  frontend: 'Frontend',
+  performance: 'Performans',
+  'cloud & devops': 'Bulut & DevOps',
+  tools: 'Araçlar',
+}
+
+function parseSkillEntry(entry: string, locale: 'en' | 'tr'): { label: string | null; value: string } {
+  const separatorIndex = entry.indexOf(':')
+  if (separatorIndex === -1) {
+    return { label: null, value: entry }
+  }
+
+  const rawLabel = entry.slice(0, separatorIndex).trim()
+  const value = entry.slice(separatorIndex + 1).trim()
+  const localizedLabel =
+    locale === 'tr' ? (SKILL_CATEGORY_LABELS_TR[rawLabel.toLowerCase()] ?? rawLabel) : rawLabel
+
+  return { label: localizedLabel, value }
+}
+
 export function HomePage({ data, loading }: HomePageProps) {
   const { locale } = usePreferences()
   const t = getCopy(locale)
@@ -108,15 +133,22 @@ export function HomePage({ data, loading }: HomePageProps) {
                 <h3 className="font-mono text-xs font-medium tracking-[0.12em] text-brand-text uppercase">
                   {t.about.skillsLabel}
                 </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {(site?.skills ?? []).map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink dark:bg-surface-muted"
-                    >
-                      {skill}
-                    </li>
-                  ))}
+                <ul className="mt-4 divide-y divide-line/70 text-sm leading-relaxed">
+                  {(site?.skills ?? []).map((skill) => {
+                    const { label, value } = parseSkillEntry(skill, locale)
+                    return (
+                      <li key={skill} className="py-2 first:pt-0 last:pb-0">
+                        {label ? (
+                          <>
+                            <span className="font-medium text-ink">{label}:</span>{' '}
+                            <span className="text-ink-muted">{value}</span>
+                          </>
+                        ) : (
+                          <span className="text-ink-muted">{value}</span>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </div>
