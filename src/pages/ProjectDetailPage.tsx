@@ -82,7 +82,7 @@ export function ProjectDetailPage() {
                   className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
                 >
                   <span>{t.projects.liveDemo}</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               )}
               {project.repo_url && (
@@ -93,7 +93,7 @@ export function ProjectDetailPage() {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand/50"
                 >
                   <span>{t.projects.sourceCode}</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>
