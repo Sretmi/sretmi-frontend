@@ -21,18 +21,55 @@ const SKILL_CATEGORY_LABELS_TR: Record<string, string> = {
   tools: 'Araçlar',
 }
 
-function parseSkillEntry(entry: string, locale: 'en' | 'tr'): { label: string | null; value: string } {
+const WIDE_SKILL_CATEGORIES = new Set(['backend', 'cloud & devops'])
+
+function splitSkillItems(value: string): string[] {
+  const items: string[] = []
+  let current = ''
+  let depth = 0
+
+  for (const ch of value) {
+    if (ch === '(') {
+      depth += 1
+      current += ch
+    } else if (ch === ')') {
+      depth = Math.max(0, depth - 1)
+      current += ch
+    } else if (ch === ',' && depth === 0) {
+      const trimmed = current.trim()
+      if (trimmed) items.push(trimmed)
+      current = ''
+    } else {
+      current += ch
+    }
+  }
+
+  const trimmed = current.trim()
+  if (trimmed) items.push(trimmed)
+  return items
+}
+
+function parseSkillEntry(
+  entry: string,
+  locale: 'en' | 'tr',
+): { key: string; label: string | null; items: string[]; wide: boolean } {
   const separatorIndex = entry.indexOf(':')
   if (separatorIndex === -1) {
-    return { label: null, value: entry }
+    return { key: entry.toLowerCase(), label: null, items: [entry.trim()], wide: false }
   }
 
   const rawLabel = entry.slice(0, separatorIndex).trim()
+  const normalizedKey = rawLabel.toLowerCase()
   const value = entry.slice(separatorIndex + 1).trim()
   const localizedLabel =
-    locale === 'tr' ? (SKILL_CATEGORY_LABELS_TR[rawLabel.toLowerCase()] ?? rawLabel) : rawLabel
+    locale === 'tr' ? (SKILL_CATEGORY_LABELS_TR[normalizedKey] ?? rawLabel) : rawLabel
 
-  return { label: localizedLabel, value }
+  return {
+    key: normalizedKey,
+    label: localizedLabel,
+    items: splitSkillItems(value),
+    wide: WIDE_SKILL_CATEGORIES.has(normalizedKey),
+  }
 }
 
 export function HomePage({ data, loading }: HomePageProps) {
@@ -115,66 +152,75 @@ export function HomePage({ data, loading }: HomePageProps) {
       {/* About & Core Stack Section */}
       <section id="about" className="scroll-mt-20 border-b border-line bg-surface-muted py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
-                {t.about.eyebrow}
-              </p>
-              <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
-                {t.about.title}
-              </h2>
-              <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-ink-muted">
-                {site?.about_bio || ''}
-              </p>
-            </div>
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
+              {t.about.eyebrow}
+            </p>
+            <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
+              {t.about.title}
+            </h2>
+            <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-ink-muted">
+              {site?.about_bio || ''}
+            </p>
+          </div>
 
-            <div className="lg:col-span-5">
-              <div className="card-surface rounded-xl p-6 sm:p-7">
-                <h3 className="font-mono text-xs font-medium tracking-[0.12em] text-brand-text uppercase">
-                  {t.about.skillsLabel}
-                </h3>
-                {(() => {
-                  const parsedSkills = (site?.skills ?? []).map((skill) => ({
-                    raw: skill,
-                    ...parseSkillEntry(skill, locale),
-                  }))
-                  const hasCategories = parsedSkills.some((item) => item.label !== null)
+          <div className="mt-12">
+            <h3 className="font-mono text-xs font-medium tracking-[0.14em] text-brand-text uppercase">
+              {t.about.skillsLabel}
+            </h3>
 
-                  if (!hasCategories) {
-                    return (
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {parsedSkills.map(({ raw, value }) => (
+            {(() => {
+              const parsedSkills = (site?.skills ?? []).map((skill) => ({
+                raw: skill,
+                ...parseSkillEntry(skill, locale),
+              }))
+              const hasCategories = parsedSkills.some((item) => item.label !== null)
+
+              if (!hasCategories) {
+                return (
+                  <div className="card-surface mt-4 rounded-xl p-6">
+                    <ul className="flex flex-wrap gap-2">
+                      {parsedSkills.map(({ raw, items }) => (
+                        <li
+                          key={raw}
+                          className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink dark:bg-surface-muted"
+                        >
+                          {items[0]}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              }
+
+              return (
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {parsedSkills.map(({ raw, label, items, wide }) => (
+                    <div
+                      key={raw}
+                      className={`card-surface rounded-xl p-5 ${wide ? 'sm:col-span-2' : ''}`}
+                    >
+                      {label ? (
+                        <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.1em] text-brand-text uppercase">
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+                          <span>{label}</span>
+                        </p>
+                      ) : null}
+                      <ul className="mt-3.5 flex flex-wrap gap-2">
+                        {items.map((tech) => (
                           <li
-                            key={raw}
-                            className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink dark:bg-surface-muted"
+                            key={tech}
+                            className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs font-medium text-ink shadow-2xs transition-colors hover:border-brand/40 dark:bg-surface-muted"
                           >
-                            {value}
+                            {tech}
                           </li>
                         ))}
                       </ul>
-                    )
-                  }
-
-                  return (
-                    <div className="mt-4 grid gap-2.5">
-                      {parsedSkills.map(({ raw, label, value }) => (
-                        <div
-                          key={raw}
-                          className="rounded-lg border border-line bg-surface px-3.5 py-2.5 dark:bg-surface-muted/60"
-                        >
-                          {label ? (
-                            <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-brand-text uppercase">
-                              {label}
-                            </p>
-                          ) : null}
-                          <p className="mt-1 text-sm leading-relaxed text-ink">{value}</p>
-                        </div>
-                      ))}
                     </div>
-                  )
-                })()}
-              </div>
-            </div>
+                  ))}
+                </div>
+              )
+            })()}
           </div>
         </div>
       </section>
