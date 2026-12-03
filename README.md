@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# SRETMI — Portfolio Frontend (`sretmi.com`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Corporate-minimalist personal engineering portfolio built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, and **React Router**.
 
-Currently, two official plugins are available:
+- **Live Site:** [https://sretmi.com](https://sretmi.com)
+- **Backend & Admin Repo:** [Sretmi/sretmi-backend](https://github.com/Sretmi/sretmi-backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features
 
-## React Compiler
+- **Bilingual (EN / TR):** Defaults to English with instant Turkish switching (`localStorage` + `?lang=tr|en`).
+- **No-Flash Light & Dark Themes:** Warm architectural light theme and sleek dark charcoal mode with `#D64527` corporate vermilion accents and zero FOUC on reload.
+- **API-Driven Content:** Fetches localized site profile, experience timeline, projects, and PDF CV from `https://api.sretmi.com`.
+- **Contact & Security:** Integrated Cloudflare Turnstile widget + server-side rate limiting.
+- **Privacy-First Analytics:** Non-blocking `keepalive` page view and CV download events without cookies or third-party trackers.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## System Architecture
 
-## Expanding the Oxlint configuration
+```mermaid
+flowchart LR
+    User["Visitor Browser"] -->|HTTPS| CF_DNS["Cloudflare DNS (DNS Only)"]
+    CF_DNS --> CF_CDN["AWS CloudFront + ACM TLS"]
+    CF_CDN -->|"OAC (Private)"| S3_FE["Private S3 Bucket (Frontend)"]
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+    User -->|"HTTPS /api & /storage"| CF_EDGE["Cloudflare Edge + Tunnel"]
+    CF_EDGE -->|"Outbound Tunnel (Zero Inbound)"| CFD["cloudflared Container"]
+    CFD -->|"HTTP :8000"| APP["FrankenPHP (PHP 8.5 / Laravel 13 / Filament v5)"]
+    APP --> EBS["Persistent EBS (SQLite + Media)"]
+    EBS -->|"Daily systemd sqlite3 .backup"| S3_BK["Private S3 Backup Bucket (30d Lifecycle)"]
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+    GHA["GitHub Actions (OIDC, No Static Keys)"] -->|"S3 Sync + Invalidation"| CF_CDN
+    GHA -->|"AWS SSM Deploy + Rollback"| APP
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Local Development
+
+```bash
+cp .env.example .env
+pnpm install
+pnpm dev
+```
+
+### Scripts
+
+- `pnpm dev` — Start local Vite 8 dev server (`http://localhost:5173`)
+- `pnpm lint` — Run `oxlint`
+- `pnpm build` — Type-check (`tsc -b`) and build production bundle (`dist/`)
+
+## Deployment (OIDC CI/CD)
+
+Pull requests run `lint` and `build` checks only. Pushes to `main` authenticate to AWS via **GitHub OIDC** (zero long-lived access keys), sync `dist/` to the private S3 bucket, and invalidate CloudFront.
