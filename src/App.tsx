@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { PreferencesProvider } from './context/PreferencesContext'
 import { usePreferences } from './context/preferences'
 import { fetchSite, type Locale, type SiteResponse } from './lib/api'
+import { CertificatesPage } from './pages/CertificatesPage'
 import { ExperiencePage } from './pages/ExperiencePage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -49,6 +50,7 @@ function PortfolioRoutes() {
         <Route path="experience" element={<ExperiencePage data={data} loading={loading} />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="certificates" element={<CertificatesPage data={data} loading={loading} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -40,6 +40,7 @@ export function Layout({ site }: LayoutProps) {
     { label: t.nav.about, to: '/#about', active: location.pathname === '/' && location.hash === '#about' },
     { label: t.nav.experience, to: '/experience', active: location.pathname === '/experience' },
     { label: t.nav.projects, to: '/projects', active: location.pathname.startsWith('/projects') },
+    { label: t.nav.certificates, to: '/certificates', active: location.pathname === '/certificates' },
     { label: t.nav.contact, to: '/#contact', active: location.pathname === '/' && location.hash === '#contact' },
   ]
 

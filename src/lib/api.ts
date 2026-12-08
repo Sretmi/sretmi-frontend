@@ -43,11 +43,24 @@ export interface ProjectDetail extends ProjectCard {
   content: string
 }
 
+export interface CertificateItem {
+  id: number
+  slug: string
+  title: string
+  issuer: string
+  issue_date: string | null
+  credential_id: string | null
+  credential_url: string | null
+  image_url: string | null
+  is_featured: boolean
+}
+
 export interface SiteResponse {
   locale: Locale
   site: SiteInfo
   experiences: ExperienceItem[]
   featured_projects: ProjectCard[]
+  certificates?: CertificateItem[]
 }
 
 export interface ProjectsResponse {
